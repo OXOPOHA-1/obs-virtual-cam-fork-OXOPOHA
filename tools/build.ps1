@@ -71,7 +71,8 @@ Remove-Item $staging -Recurse -Force
 $sums = Get-ChildItem $dist -File | Where-Object { $_.Extension -in '.exe', '.zip' } | ForEach-Object {
     '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name
 }
-Set-Content -Path (Join-Path $dist 'SHA256SUMS.txt') -Value $sums -Encoding ascii
+# Unix line endings, so `sha256sum -c SHA256SUMS.txt` works everywhere.
+[IO.File]::WriteAllText((Join-Path $dist 'SHA256SUMS.txt'), (($sums -join "`n") + "`n"), [Text.Encoding]::ASCII)
 
 Write-Host ''
 Get-ChildItem $dist -File | ForEach-Object { '{0,10:N0} bytes  {1}' -f $_.Length, $_.Name } | Write-Host
