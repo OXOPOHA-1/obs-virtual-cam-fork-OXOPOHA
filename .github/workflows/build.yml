@@ -1,0 +1,67 @@
+name: build
+
+on:
+  push:
+    branches: [master]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust targets
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup target add i686-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test (64-bit)
+        run: cargo test --workspace --release
+
+      - name: Test (32-bit)
+        run: cargo test --release -p vcam-core -p dshow-source --target i686-pc-windows-msvc
+
+      - name: Build packages
+        shell: pwsh
+        run: ./tools/build.ps1 -SkipTests
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obs-virtualcam
+          path: |
+            dist/*.exe
+            dist/*.zip
+            dist/SHA256SUMS.txt
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: obs-virtualcam
+          path: dist
+      - name: Release notes from the changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="## $version" '$0 == v {found = 1; next} /^## / {found = 0} found' CHANGELOG.md > notes.md
+          test -s notes.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: OBS Virtual Camera ${{ github.ref_name }}
+          body_path: notes.md
+          files: dist/*

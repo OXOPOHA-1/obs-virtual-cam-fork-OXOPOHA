@@ -1,0 +1,7 @@
+# Link the C runtime statically: the camera DLL is loaded into other people's applications,
+# and must not depend on a Visual C++ redistributable being installed there.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.i686-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

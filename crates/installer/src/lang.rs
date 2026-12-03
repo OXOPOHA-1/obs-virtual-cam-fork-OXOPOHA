@@ -1,0 +1,147 @@
+//! Interface texts in English, Russian and Ukrainian.
+
+use windows::Win32::Globalization::GetUserDefaultUILanguage;
+
+pub struct Lang {
+    pub title: &'static str,
+    pub found: &'static str,
+    pub not_found: &'static str,
+    pub will_replace: &'static str,
+    pub already: &'static str,
+    pub cameras: [&'static str; 4],
+    pub audio: &'static str,
+    pub install: &'static str,
+    pub update: &'static str,
+    pub choose: &'static str,
+    pub uninstall: &'static str,
+    pub cancel: &'static str,
+    pub close: &'static str,
+    pub retry: &'static str,
+    pub pick_title: &'static str,
+    pub not_obs: &'static str,
+    pub obs_running: &'static str,
+    pub obs_running_hint: &'static str,
+    pub done: &'static str,
+    pub done_hint: &'static str,
+    pub removed: &'static str,
+    pub removed_hint: &'static str,
+    pub failed: &'static str,
+    pub confirm_uninstall: &'static str,
+    pub details: &'static str,
+    pub footer: &'static str,
+    pub old_obs: &'static str,
+    pub empty_payload: &'static str,
+}
+
+pub const EN: Lang = Lang {
+    title: "OBS Virtual Camera Setup",
+    found: "OBS Studio {version} was found here:\n{path}",
+    not_found: "OBS Studio was not found. Choose the folder it is installed in.",
+    will_replace: "The older version found there ({name}) will be replaced.",
+    already: "Version {version} is installed. You can update, change the number of cameras, or remove it.",
+    cameras: ["1 camera: OBS-Camera", "2 cameras", "3 cameras", "4 cameras"],
+    audio: "Also add the OBS-Audio capture device",
+    install: "Install",
+    update: "Update / repair",
+    choose: "Choose OBS folder…",
+    uninstall: "Uninstall",
+    cancel: "Cancel",
+    close: "Close",
+    retry: "Retry",
+    pick_title: "Folder where OBS Studio is installed",
+    not_obs: "That folder does not contain OBS Studio (bin\\64bit\\obs64.exe is missing).",
+    obs_running: "OBS Studio is running",
+    obs_running_hint: "Close OBS Studio, then press Retry. Its files cannot be replaced while it is open.",
+    done: "OBS Virtual Camera is installed",
+    done_hint: "Start OBS and open Tools → VirtualCam. In other applications pick the camera named OBS-Camera.",
+    removed: "OBS Virtual Camera was removed",
+    removed_hint: "Your settings in OBS were left in place.",
+    failed: "Setup could not finish",
+    confirm_uninstall: "Remove OBS Virtual Camera from this computer?",
+    details: "Details",
+    footer: "Free software under GPL-3.0 · github.com/OXOPOHA-1/obs-virtual-cam-fork-OXOPOHA",
+    old_obs: "Note: this build is tested with OBS Studio 30 and newer.",
+    empty_payload: "This copy of the setup program contains no files to install. Download the release build.",
+};
+
+pub const RU: Lang = Lang {
+    title: "Установка OBS Virtual Camera",
+    found: "OBS Studio {version} найден здесь:\n{path}",
+    not_found: "OBS Studio не найден. Укажите папку, в которую он установлен.",
+    will_replace: "Найденная там старая версия ({name}) будет заменена.",
+    already: "Установлена версия {version}. Можно обновить, изменить число камер или удалить.",
+    cameras: ["1 камера: OBS-Camera", "2 камеры", "3 камеры", "4 камеры"],
+    audio: "Добавить также аудиоустройство OBS-Audio",
+    install: "Установить",
+    update: "Обновить / исправить",
+    choose: "Выбрать папку OBS…",
+    uninstall: "Удалить",
+    cancel: "Отмена",
+    close: "Закрыть",
+    retry: "Повторить",
+    pick_title: "Папка, в которую установлен OBS Studio",
+    not_obs: "В этой папке нет OBS Studio (не найден bin\\64bit\\obs64.exe).",
+    obs_running: "OBS Studio запущен",
+    obs_running_hint: "Закройте OBS Studio и нажмите «Повторить». Пока он открыт, его файлы заменить нельзя.",
+    done: "OBS Virtual Camera установлена",
+    done_hint: "Запустите OBS и откройте Сервис → Виртуальная камера. В других программах выберите камеру OBS-Camera.",
+    removed: "OBS Virtual Camera удалена",
+    removed_hint: "Ваши настройки в OBS сохранены.",
+    failed: "Не удалось завершить установку",
+    confirm_uninstall: "Удалить OBS Virtual Camera с этого компьютера?",
+    details: "Подробности",
+    footer: "Свободная программа, лицензия GPL-3.0 · github.com/OXOPOHA-1/obs-virtual-cam-fork-OXOPOHA",
+    old_obs: "Замечание: эта сборка проверена с OBS Studio 30 и новее.",
+    empty_payload: "В этой копии установщика нет файлов для установки. Скачайте сборку со страницы релизов.",
+};
+
+pub const UK: Lang = Lang {
+    title: "Встановлення OBS Virtual Camera",
+    found: "OBS Studio {version} знайдено тут:\n{path}",
+    not_found: "OBS Studio не знайдено. Вкажіть теку, у яку його встановлено.",
+    will_replace: "Знайдену там стару версію ({name}) буде замінено.",
+    already: "Встановлено версію {version}. Можна оновити, змінити кількість камер або видалити.",
+    cameras: ["1 камера: OBS-Camera", "2 камери", "3 камери", "4 камери"],
+    audio: "Додати також аудіопристрій OBS-Audio",
+    install: "Встановити",
+    update: "Оновити / виправити",
+    choose: "Вибрати теку OBS…",
+    uninstall: "Видалити",
+    cancel: "Скасувати",
+    close: "Закрити",
+    retry: "Повторити",
+    pick_title: "Тека, у яку встановлено OBS Studio",
+    not_obs: "У цій теці немає OBS Studio (не знайдено bin\\64bit\\obs64.exe).",
+    obs_running: "OBS Studio запущено",
+    obs_running_hint: "Закрийте OBS Studio й натисніть «Повторити». Поки він відкритий, його файли замінити неможливо.",
+    done: "OBS Virtual Camera встановлено",
+    done_hint: "Запустіть OBS і відкрийте Засоби → Віртуальна камера. В інших програмах виберіть камеру OBS-Camera.",
+    removed: "OBS Virtual Camera видалено",
+    removed_hint: "Ваші налаштування в OBS збережено.",
+    failed: "Не вдалося завершити встановлення",
+    confirm_uninstall: "Видалити OBS Virtual Camera з цього комп'ютера?",
+    details: "Подробиці",
+    footer: "Вільна програма, ліцензія GPL-3.0 · github.com/OXOPOHA-1/obs-virtual-cam-fork-OXOPOHA",
+    old_obs: "Примітка: цю збірку перевірено з OBS Studio 30 і новішими.",
+    empty_payload: "У цій копії інсталятора немає файлів для встановлення. Завантажте збірку зі сторінки релізів.",
+};
+
+/// Picks a language from a code such as `ru`, `uk` or `en`.
+pub fn by_code(code: &str) -> Option<&'static Lang> {
+    match code.to_ascii_lowercase().as_str() {
+        "en" => Some(&EN),
+        "ru" => Some(&RU),
+        "uk" | "ua" => Some(&UK),
+        _ => None,
+    }
+}
+
+/// The language of the user's Windows interface, falling back to English.
+pub fn detect() -> &'static Lang {
+    // The low ten bits of a LANGID are the primary language.
+    match unsafe { GetUserDefaultUILanguage() } & 0x3FF {
+        0x19 => &RU,
+        0x22 => &UK,
+        _ => &EN,
+    }
+}

@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["crates/vcam-core", "crates/obs-plugin", "crates/dshow-source", "crates/installer"]
+# A development tool with heavy dependencies; it is run by hand when the placeholder art changes.
+exclude = ["tools/placeholder-gen"]
+
+[workspace.package]
+version = "4.0.0"
+edition = "2021"
+rust-version = "1.82"
+license = "GPL-3.0-only"
+authors = ["OXOPOHA"]
+repository = "https://github.com/OXOPOHA-1/obs-virtual-cam-fork-OXOPOHA"
+
+[workspace.dependencies]
+vcam-core = { path = "crates/vcam-core" }
+windows = "0.101"
+windows-core = "0.101"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "debuginfo"

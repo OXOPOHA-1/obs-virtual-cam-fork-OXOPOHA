@@ -1,0 +1,12 @@
+[package]
+name = "placeholder-gen"
+description = "Rasterises the 'camera is off' picture into the masks embedded in the camera DLL"
+version = "0.0.0"
+edition = "2021"
+publish = false
+default-run = "placeholder-gen"
+
+[workspace]
+
+[dependencies]
+resvg = "0.50"

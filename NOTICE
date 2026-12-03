@@ -1,0 +1,32 @@
+OBS Virtual Camera (obs-virtual-cam-fork-OXOPOHA)
+Copyright (C) 2026 OXOPOHA
+https://github.com/OXOPOHA-1/obs-virtual-cam-fork-OXOPOHA
+
+This program is free software: you can redistribute it and/or modify it under the terms of
+the GNU General Public License as published by the Free Software Foundation, version 3.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License in the LICENSE file for more details.
+
+Additional term under section 7(b) of the licence: every copy and every work based on this
+program must keep this notice and credit the author of this rewrite, OXOPOHA, where it lists
+its authors or credits.
+
+Origin
+------
+
+This is a from-scratch rewrite in Rust of the OBS Studio plugin "obs-virtual-cam". It keeps the
+plugin's purpose, its device names and class identifiers, and the names of its settings, so it
+can replace the original in place. The original work and the forks this one descends from are:
+
+  obs-virtual-cam            Copyright (C) CatxFish            https://github.com/CatxFish/obs-virtual-cam
+  obs-virtual-cam (fork)     Copyright (C) Fenrirthviti        https://github.com/Fenrirthviti/obs-virtual-cam
+  obs-virtual-cam (fork)     Copyright (C) Miau Lightouch      https://github.com/miaulightouch/obs-virtual-cam
+
+Those projects are distributed under the GNU General Public License version 2 "or (at your
+option) any later version"; this rewrite uses that option and is distributed under version 3.
+
+OBS Studio is a project of the OBS Project (https://obsproject.com), licensed under the GNU
+General Public License version 2 or later. This plugin is not affiliated with or endorsed by
+the OBS Project.

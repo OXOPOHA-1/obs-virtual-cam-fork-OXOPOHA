@@ -1,0 +1,16 @@
+[package]
+name = "obs-plugin"
+description = "OBS Studio plugin that sends the program output or a single source to OBS Virtual Camera"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "obs_virtualcam"
+crate-type = ["cdylib"]
+
+[dependencies]
+vcam-core = { workspace = true }
