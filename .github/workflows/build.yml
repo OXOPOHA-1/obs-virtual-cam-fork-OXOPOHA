@@ -14,7 +14,7 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Rust targets
         run: |
@@ -36,7 +36,7 @@ jobs:
         shell: pwsh
         run: ./tools/build.ps1 -SkipTests
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: obs-virtualcam
           path: |
@@ -51,18 +51,20 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: obs-virtualcam
           path: dist
       - name: Release notes from the changelog
         run: |
           version="${GITHUB_REF_NAME#v}"
+          version="${version%%-*}"   # v4.1.0-rc.1 uses the notes of 4.1.0
           awk -v v="## $version" '$0 == v {found = 1; next} /^## / {found = 0} found' CHANGELOG.md > notes.md
           test -s notes.md
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: OBS Virtual Camera ${{ github.ref_name }}
           body_path: notes.md
+          prerelease: ${{ contains(github.ref_name, '-') }}
           files: dist/*
